@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neon Strikers — Mini Soccer</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; background: #0b1220; font-family: 'Segoe UI', Arial, sans-serif; overflow: hidden; }
+  #app { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; gap: 10px; }
+  h1 { color: #fff; font-size: 22px; letter-spacing: 2px; }
+  h1 em { color: #38bdf8; font-style: normal; }
+  #scoreStrip { display: flex; gap: 18px; align-items: center; background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 8px 22px; color: #fff; }
+  .club { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 18px; }
+  .pip { width: 16px; height: 16px; border-radius: 50%; display: inline-block; }
+  .pip.home { background: #38bdf8; box-shadow: 0 0 8px #38bdf8; }
+  .pip.away { background: #f87171; box-shadow: 0 0 8px #f87171; }
+  #clockFace { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 2px 14px; }
+  #scoreLine { font-size: 24px; font-weight: 800; }
+  #staminaTrack { width: 90px; height: 8px; background: #0f172a; border: 1px solid #334155; border-radius: 999px; overflow: hidden; }
+  #staminaFill { height: 100%; width: 100%; background: #4ade80; }
+  .stam-tag { color: #94a3b8; font-size: 11px; font-weight: 700; letter-spacing: 1px; }
+  #pitch { border-radius: 14px; box-shadow: 0 20px 60px rgba(0,0,0,.6); cursor: crosshair; background: #16a34a; }
+  #keys { color: #94a3b8; font-size: 13px; text-align: center; line-height: 1.6; }
+  #keys b { color: #e2e8f0; }
+  #endCard { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(2,6,23,.72); z-index: 10; }
+  #endBox { background: #111827; border: 1px solid #334155; border-radius: 16px; padding: 28px 40px; text-align: center; color: #fff; }
+  #endBox h2 { font-size: 30px; margin-bottom: 8px; }
+  #endBox p { color: #94a3b8; margin-bottom: 18px; font-size: 15px; }
+  #endBox button { background: #38bdf8; color: #082f49; border: 0; font-weight: 800; font-size: 16px; padding: 10px 26px; border-radius: 999px; cursor: pointer; }
+  #endBox button:hover { background: #7dd3fc; }
+  #stage { position: relative; }
+</style>
+</head>
+<body>
+<div id="app">
+  <h1>NEON <em>STRIKERS</em> &middot; MINI SOCCER</h1>
+  <div id="scoreStrip">
+    <div class="club"><span class="pip home"></span> YOU <span id="scoreLine">0 - 0</span> <span class="pip away"></span> RIVALS</div>
+    <div id="clockFace">02:00</div>
+    <span class="stam-tag">STAMINA</span><div id="staminaTrack"><div id="staminaFill"></div></div>
+  </div>
+  <div id="stage">
+    <canvas id="pitch" width="960" height="540"></canvas>
+    <div id="endCard"><div id="endBox">
+      <h2 id="endHeading">Full Time!</h2>
+      <p id="endLine"></p>
+      <button onclick="restartMatch()">Play Again</button>
+    </div></div>
+  </div>
+  <div id="keys"><b>WASD / Arrow keys</b> move &nbsp;&middot;&nbsp; <b>Hold Space</b> charge a power shot, release to shoot &nbsp;&middot;&nbsp; <b>Shift</b> sprint (drains stamina) &nbsp;&middot;&nbsp; <b>Click</b> pass to teammate &nbsp;&middot;&nbsp; First to the final whistle wins. 2-minute match.</div>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
